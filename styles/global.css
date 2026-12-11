@@ -520,3 +520,9 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
   position: relative;
   z-index: 1;
 }
+
+
+/* The main pass already has its own complete angular outline; remove the extra HUD corner ticks. */
+.active-ticket > span[aria-hidden="true"] {
+  display: none;
+}
