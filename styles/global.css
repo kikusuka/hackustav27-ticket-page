@@ -163,33 +163,31 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
 .deck-instruction { margin: 0 0 13px; }
 .deck-instruction .eyebrow { color: var(--hu-crimson-bright); }
 .deck-hint { color: var(--hu-muted); font-size: .53rem; letter-spacing: .13em; }
-.ticket-deck { position: relative; isolation: isolate; padding-bottom: 8px; }
+.ticket-deck { position: relative; isolation: isolate; display: flex; flex-direction: column; padding-bottom: 8px; }
+.active-ticket-wrap { position: relative; z-index: 10; animation: ticket-arrive .55s cubic-bezier(.18,.78,.22,1) both; }
+.active-ticket { padding: 22px 24px !important; border-color: rgba(225,29,56,.8) !important; box-shadow: 0 22px 52px rgba(0,0,0,.7), 0 0 34px rgba(181,18,42,.27) !important; }
 .deck-previews {
-  position: relative; z-index: 2; display: flex; flex-direction: column;
-  align-items: flex-start; padding: 0 0 0 2.5%; margin-top: -2px;
+  position: relative; z-index: 3; display: flex; flex-direction: column;
+  align-items: flex-start; padding: 0 0 0 2.5%; margin-top: -68px;
 }
 .deck-preview {
   --stack-step: var(--stack-index, 0);
-  position: relative; flex: 0 0 108px; margin-top: -61px;
-  margin-left: calc(var(--stack-step) * 1.1%); 
-  width: min(96%, 1010px); height: 108px; display: grid;
-  grid-template-columns: 34px minmax(110px,1fr) minmax(100px,1fr) auto auto;
-  align-items: center; gap: 14px; padding: 15px 22px;
+  position: relative; z-index: calc(6 - var(--stack-step)); flex: 0 0 156px;
+  width: min(96%, 1010px); height: 156px;
+  margin-top: -88px; margin-left: calc(var(--stack-step) * 1.15%);
+  display: grid; grid-template-columns: 42px minmax(130px,1.1fr) minmax(110px,1fr) auto auto;
+  align-items: center; gap: 16px; padding: 20px 25px;
   text-align: left; cursor: pointer; pointer-events: auto;
   color: var(--hu-cream); border: 1px solid rgba(181,18,42,.72);
-  background: linear-gradient(105deg, rgba(24,5,10,.98), rgba(7,5,7,.98) 68%, rgba(48,0,9,.96));
+  background: linear-gradient(105deg, rgba(24,5,10,.99), rgba(7,5,7,.99) 68%, rgba(48,0,9,.98));
   box-shadow: 0 14px 30px rgba(0,0,0,.55), 0 0 18px rgba(181,18,42,.18);
-  transform-origin: 50% 0%;
-  transform: rotate(1.8deg);
+  transform-origin: 50% 0%; transform: rotate(1.7deg);
   transition: transform .48s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease, filter .35s ease;
   clip-path: polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px));
 }
-.deck-preview:nth-child(1) { z-index: 4; margin-top: -2px; }
-.deck-preview:nth-child(2) { z-index: 3; }
-.deck-preview:nth-child(3) { z-index: 2; }
-.deck-preview:nth-child(4) { z-index: 1; }
+.deck-preview:first-child { margin-top: 0; }
 .deck-preview:hover,.deck-preview:focus-visible {
-  z-index: 20; transform: translate(2.5%, -24px) rotate(1.5deg) scale(1.015);
+  z-index: 20; transform: translate(2.5%, -18px) rotate(.8deg) scale(1.012);
   border-color: rgba(225,29,56,.98); box-shadow: 0 22px 42px rgba(0,0,0,.7), 0 0 28px rgba(225,29,56,.34);
   filter: brightness(1.18); outline: none;
 }
@@ -197,8 +195,6 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
 .preview-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .76rem; font-weight: 800; letter-spacing: .08em; }
 .preview-role,.preview-id { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--hu-muted); font-size: .54rem; letter-spacing: .1em; }
 .preview-open { color: var(--hu-crimson-bright); font-size: .55rem; font-weight: 800; letter-spacing: .1em; }
-.active-ticket-wrap { position: relative; z-index: 8; animation: ticket-arrive .55s cubic-bezier(.18,.78,.22,1) both; }
-.active-ticket { padding: 22px 24px !important; border-color: rgba(225,29,56,.8) !important; box-shadow: 0 22px 52px rgba(0,0,0,.7), 0 0 34px rgba(181,18,42,.27) !important; }
 .official-ticket-grid { display: grid; grid-template-columns: minmax(210px,.82fr) minmax(0,1.5fr); gap: 26px; align-items: center; }
 .official-qr-column { display: flex; flex-direction: column; align-items: center; gap: 15px; }
 .official-qr-frame { padding: 8px; border: 1px solid rgba(216,210,197,.55); background: #f3efe8; box-shadow: 0 0 24px rgba(225,29,56,.14); }
@@ -216,18 +212,19 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
   .team-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .official-ticket-grid { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 15px; }
   .official-qr-frame img { width: 160px !important; height: 160px !important; }
-  .deck-preview { flex-basis: 96px; height: 96px; width: 97%; grid-template-columns: 28px minmax(0,1fr) auto; gap: 9px; padding: 12px; margin-top: -53px; }
-  .deck-preview:nth-child(1) { margin-top: -2px; }
-  .preview-role { display: inline; font-size: .46rem; }
+  .deck-previews { margin-top: -52px; padding-left: 1%; }
+  .deck-preview { flex-basis: 132px; height: 132px; width: 98%; grid-template-columns: 30px minmax(0,1fr) auto; gap: 10px; padding: 14px; margin-top: -72px; }
+  .deck-preview:first-child { margin-top: 0; }
+  .preview-role { display: inline; font-size: .48rem; }
   .preview-id { display: none; }
-  .preview-open { font-size: .48rem; }
+  .preview-open { font-size: .49rem; }
 }
 @media (max-width: 540px) {
   .deck-hint { font-size: .46rem; }
   .ticket-deck { padding-bottom: 6px; }
-  .deck-previews { padding-left: 1%; }
-  .deck-preview { width: 99%; transform: rotate(2deg); }
-  .deck-preview:hover,.deck-preview:focus-visible { transform: translate(0,-18px) rotate(1deg) scale(1.01); }
+  .deck-previews { margin-top: -48px; padding-left: 0; }
+  .deck-preview { width: 99%; transform: rotate(1.3deg); }
+  .deck-preview:hover,.deck-preview:focus-visible { transform: translate(0,-14px) rotate(.5deg) scale(1.01); }
   .official-ticket-grid { grid-template-columns: 1fr; }
   .official-qr-frame img { width: 190px !important; height: 190px !important; }
   .official-ticket-fields { grid-template-columns: 1fr 1fr; }
