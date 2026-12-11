@@ -1,0 +1,154 @@
+{
+  "team": {
+    "id": "demo-team-01",
+    "teamCode": "HU27-DEMO-041",
+    "name": "NEXUS FORGE",
+    "domain": "Open Innovation",
+    "projectName": "Project Aether",
+    "projectSummary": "Showcase-only sample team record.",
+    "repoUrl": "",
+    "maxMembers": 4,
+    "tableNumber": "T-04",
+    "mentorAssigned": "—",
+    "members": [
+      {
+        "id": "HU27-DEMO-001",
+        "name": "Aarav Sharma",
+        "role": "Full-stack Developer",
+        "email": "",
+        "avatarUrl": "",
+        "isLeader": true,
+        "status": "Confirmed",
+        "skills": [],
+        "college": "Demo Institute of Technology",
+        "branch": "Computer Science"
+      },
+      {
+        "id": "HU27-DEMO-002",
+        "name": "Diya Raman",
+        "role": "UI / UX Designer",
+        "email": "",
+        "avatarUrl": "",
+        "isLeader": false,
+        "status": "Confirmed",
+        "skills": [],
+        "college": "Demo Institute of Technology",
+        "branch": "Information Technology"
+      },
+      {
+        "id": "HU27-DEMO-003",
+        "name": "Ishaan Kumar",
+        "role": "Backend Developer",
+        "email": "",
+        "avatarUrl": "",
+        "isLeader": false,
+        "status": "Confirmed",
+        "skills": [],
+        "college": "Demo Institute of Technology",
+        "branch": "Computer Science"
+      },
+      {
+        "id": "HU27-DEMO-004",
+        "name": "Meera Nair",
+        "role": "ML Engineer",
+        "email": "",
+        "avatarUrl": "",
+        "isLeader": false,
+        "status": "Confirmed",
+        "skills": [],
+        "college": "Demo Institute of Technology",
+        "branch": "Artificial Intelligence"
+      }
+    ]
+  },
+  "passes": [
+    {
+      "member": {
+        "id": "HU27-DEMO-001",
+        "name": "Aarav Sharma",
+        "role": "Full-stack Developer",
+        "email": "",
+        "avatarUrl": "",
+        "isLeader": true,
+        "status": "Confirmed",
+        "skills": [],
+        "college": "Demo Institute of Technology",
+        "branch": "Computer Science"
+      },
+      "pass": {
+        "participantId": "HU27-DEMO-001",
+        "ticketCode": "HU27-PREVIEW-001",
+        "passType": "TEAM PARTICIPANT // GENERAL ACCESS",
+        "registrationStatus": "Confirmed",
+        "gatePassPin": "DEMO-0001",
+        "qrPayload": "HACKUTSAV27|PREVIEW_ONLY|TEAM=HU27-DEMO-041|PARTICIPANT=HU27-DEMO-001|TICKET=HU27-PREVIEW-001"
+      }
+    },
+    {
+      "member": {
+        "id": "HU27-DEMO-002",
+        "name": "Diya Raman",
+        "role": "UI / UX Designer",
+        "email": "",
+        "avatarUrl": "",
+        "isLeader": false,
+        "status": "Confirmed",
+        "skills": [],
+        "college": "Demo Institute of Technology",
+        "branch": "Information Technology"
+      },
+      "pass": {
+        "participantId": "HU27-DEMO-002",
+        "ticketCode": "HU27-PREVIEW-002",
+        "passType": "TEAM PARTICIPANT // GENERAL ACCESS",
+        "registrationStatus": "Confirmed",
+        "gatePassPin": "DEMO-0002",
+        "qrPayload": "HACKUTSAV27|PREVIEW_ONLY|TEAM=HU27-DEMO-041|PARTICIPANT=HU27-DEMO-002|TICKET=HU27-PREVIEW-002"
+      }
+    },
+    {
+      "member": {
+        "id": "HU27-DEMO-003",
+        "name": "Ishaan Kumar",
+        "role": "Backend Developer",
+        "email": "",
+        "avatarUrl": "",
+        "isLeader": false,
+        "status": "Confirmed",
+        "skills": [],
+        "college": "Demo Institute of Technology",
+        "branch": "Computer Science"
+      },
+      "pass": {
+        "participantId": "HU27-DEMO-003",
+        "ticketCode": "HU27-PREVIEW-003",
+        "passType": "TEAM PARTICIPANT // GENERAL ACCESS",
+        "registrationStatus": "Confirmed",
+        "gatePassPin": "DEMO-0003",
+        "qrPayload": "HACKUTSAV27|PREVIEW_ONLY|TEAM=HU27-DEMO-041|PARTICIPANT=HU27-DEMO-003|TICKET=HU27-PREVIEW-003"
+      }
+    },
+    {
+      "member": {
+        "id": "HU27-DEMO-004",
+        "name": "Meera Nair",
+        "role": "ML Engineer",
+        "email": "",
+        "avatarUrl": "",
+        "isLeader": false,
+        "status": "Confirmed",
+        "skills": [],
+        "college": "Demo Institute of Technology",
+        "branch": "Artificial Intelligence"
+      },
+      "pass": {
+        "participantId": "HU27-DEMO-004",
+        "ticketCode": "HU27-PREVIEW-004",
+        "passType": "TEAM PARTICIPANT // GENERAL ACCESS",
+        "registrationStatus": "Confirmed",
+        "gatePassPin": "DEMO-0004",
+        "qrPayload": "HACKUTSAV27|PREVIEW_ONLY|TEAM=HU27-DEMO-041|PARTICIPANT=HU27-DEMO-004|TICKET=HU27-PREVIEW-004"
+      }
+    }
+  ]
+}
