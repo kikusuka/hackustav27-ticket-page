@@ -64,6 +64,10 @@ function validateTeamTicketData(value: unknown): TeamTicketData {
     }
   }
 
+  if (value.paymentStatus !== undefined && !['Verified', 'Pending', 'Failed', 'Rejected', 'Refunded'].includes(String(value.paymentStatus))) {
+    throw new Error('Ticket API returned an unsupported team payment status.');
+  }
+
   if (value.currentParticipantId !== undefined) {
     const currentParticipantId = requireString(value.currentParticipantId, 'currentParticipantId');
     if (!seenParticipants.has(currentParticipantId)) {
