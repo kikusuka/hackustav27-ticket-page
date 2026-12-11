@@ -65,8 +65,8 @@ function validateTeamTicketData(value: unknown): TeamTicketData {
   }
 
   if (value.currentParticipantId !== undefined) {
-    requireString(value.currentParticipantId, 'currentParticipantId');
-    if (!seenParticipants.has(value.currentParticipantId)) {
+    const currentParticipantId = requireString(value.currentParticipantId, 'currentParticipantId');
+    if (!seenParticipants.has(currentParticipantId)) {
       throw new Error('Your participant identity was not matched to an issued team pass.');
     }
   }
