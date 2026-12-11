@@ -151,5 +151,6 @@
       }
     }
   ],
-  "currentParticipantId": "HU27-DEMO-001"
+  "currentParticipantId": "HU27-DEMO-001",
+  "paymentStatus": "Verified"
 }
