@@ -85,18 +85,23 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, de
             height: `${targetRect.height}px`,
             transform: 'rotate(0deg) scale(1)',
             filter: 'brightness(1)',
-            opacity: 0,
+            opacity: 1,
           },
         ],
         { duration: 560, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' },
       );
 
       await animation.finished;
+
+      // Mount the real active pass underneath the moving ticket, then remove the
+      // visual clone on the next paint so there is no blank frame or second entrance pulse.
+      setActiveIndex(index);
+      await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
     } catch {
       // If the browser cannot finish the visual transition, still complete selection.
+      setActiveIndex(index);
     } finally {
       movingTicket.remove();
-      setActiveIndex(index);
       isAnimatingRef.current = false;
     }
   };
