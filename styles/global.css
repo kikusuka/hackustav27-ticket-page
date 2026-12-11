@@ -344,3 +344,55 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
 /* Preserve the exact back-to-front stacking order during hover and keyboard focus. */
 .deck-preview:hover,
 .deck-preview:focus-visible { z-index: calc(6 - var(--stack-step)); }
+
+/* Final deck pass: intact ticket corners, larger cards, and a clear leader-first hierarchy. */
+.deck-preview {
+  flex-basis: 238px;
+  height: 238px;
+  margin-top: -148px;
+  width: min(98%, 1060px);
+  border: 1px solid rgba(225,29,56,.82);
+  border-radius: 3px;
+  clip-path: none;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.035), transparent 24%),
+    linear-gradient(105deg, rgba(24,5,10,.99), rgba(7,5,7,.99) 68%, rgba(48,0,9,.98));
+  box-shadow:
+    0 1px 0 rgba(235,205,195,.16),
+    0 4px 0 rgba(48,7,15,.98),
+    0 7px 0 rgba(130,13,31,.48),
+    0 13px 0 rgba(28,5,10,.96),
+    0 20px 34px rgba(0,0,0,.62),
+    inset 0 1px 0 rgba(255,220,210,.08);
+}
+.deck-preview:first-child { margin-top: 0; }
+.deck-preview > * { transform: translateY(56px) skewX(-.3deg); }
+.deck-preview:hover,
+.deck-preview:focus-visible {
+  transform: translateY(-5px) rotate(var(--ticket-angle)) scale(1.002);
+  filter: brightness(1.12);
+}
+.deck-preview:focus-visible { outline: 2px solid rgba(225,29,56,.95); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .deck-preview {
+    flex-basis: 208px;
+    height: 208px;
+    margin-top: -128px;
+    width: 98%;
+  }
+  .deck-preview:first-child { margin-top: 0; }
+  .deck-preview > * { transform: translateY(48px) skewX(-.25deg); }
+  .deck-preview:hover,.deck-preview:focus-visible {
+    transform: translateY(-4px) rotate(var(--ticket-angle)) scale(1.001);
+  }
+}
+@media (max-width: 540px) {
+  .deck-preview {
+    flex-basis: 192px;
+    height: 192px;
+    margin-top: -118px;
+  }
+  .deck-preview > * { transform: translateY(44px) skewX(-.2deg); }
+}
