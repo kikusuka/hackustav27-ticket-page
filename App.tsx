@@ -38,7 +38,7 @@ const App: React.FC = () => {
           </main>
         )}
         {!loading && !error && data && (
-          <TeamTicketView team={data.team} passes={data.passes} currentParticipantId={data.currentParticipantId} />
+          <TeamTicketView team={data.team} passes={data.passes} currentParticipantId={data.currentParticipantId} paymentStatus={data.paymentStatus} onRetryPaymentStatus={() => void loadTickets()} />
         )}
       </div>
     </div>
