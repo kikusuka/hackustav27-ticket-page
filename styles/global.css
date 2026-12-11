@@ -240,3 +240,9 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
 @media (prefers-reduced-motion: reduce) {
   .deck-preview,.active-ticket-wrap { transition: none !important; animation: none !important; }
 }
+
+/* Keep each preview's identity inside the exposed lower portion of the ticket. */
+.deck-preview > * { transform: translateY(27px); }
+@media (max-width: 760px) {
+  .deck-preview > * { transform: translateY(21px); }
+}
