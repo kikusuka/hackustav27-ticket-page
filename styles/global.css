@@ -246,3 +246,39 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
 @media (max-width: 760px) {
   .deck-preview > * { transform: translateY(21px); }
 }
+
+/* Hand-held paper deck illusion: individually fanned tickets, no hand illustration. */
+.deck-preview {
+  --ticket-angle: 1.7deg;
+  --ticket-drift: 0px;
+  margin-left: calc(var(--stack-step) * 1.15% + var(--ticket-drift));
+  transform: rotate(var(--ticket-angle));
+  background:
+    linear-gradient(105deg, rgba(255,255,255,.025), transparent 22%, rgba(181,18,42,.035) 78%, transparent),
+    linear-gradient(105deg, rgba(24,5,10,.99), rgba(7,5,7,.99) 68%, rgba(48,0,9,.98));
+  box-shadow:
+    0 2px 0 rgba(220,190,180,.09),
+    0 5px 0 rgba(38,8,13,.92),
+    0 9px 0 rgba(120,12,29,.32),
+    0 17px 28px rgba(0,0,0,.52),
+    0 0 18px rgba(181,18,42,.14);
+}
+.deck-preview:nth-child(1) { --ticket-angle: 1.1deg; --ticket-drift: 0px; }
+.deck-preview:nth-child(2) { --ticket-angle: 2deg; --ticket-drift: 5px; }
+.deck-preview:nth-child(3) { --ticket-angle: 2.8deg; --ticket-drift: 10px; }
+.deck-preview:nth-child(4) { --ticket-angle: 1.7deg; --ticket-drift: 14px; }
+.deck-preview:hover,.deck-preview:focus-visible {
+  transform: translate(2.5%, -18px) rotate(.4deg) scale(1.012);
+}
+.deck-preview > * { transform: translateY(27px) skewX(-.7deg); }
+@media (max-width: 760px) {
+  .deck-preview:nth-child(1) { --ticket-angle: .9deg; }
+  .deck-preview:nth-child(2) { --ticket-angle: 1.7deg; --ticket-drift: 3px; }
+  .deck-preview:nth-child(3) { --ticket-angle: 2.4deg; --ticket-drift: 6px; }
+  .deck-preview:nth-child(4) { --ticket-angle: 1.4deg; --ticket-drift: 9px; }
+  .deck-preview > * { transform: translateY(21px) skewX(-.5deg); }
+}
+@media (max-width: 540px) {
+  .deck-preview { transform: rotate(var(--ticket-angle)); }
+  .deck-preview:hover,.deck-preview:focus-visible { transform: translate(0,-14px) rotate(.3deg) scale(1.01); }
+}
