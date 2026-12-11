@@ -1,21 +1,13 @@
 import React, { useState } from 'react';
 import QRCode from 'qrcode';
-import type { RegistrationStatus, TeamInfo, TeamMember } from '../types/dashboard';
+import type { TeamInfo } from '../types/dashboard';
+import type { TeamTicketMember, TeamTicketPass } from '../types/tickets';
 import { IconTicket, IconUsers } from '../components/HudIcons';
 import { MetallicButton } from '../components/MetallicButton';
 import { MetallicCard } from '../components/MetallicCard';
 import { QRCodeMatrix } from '../components/QRCodeMatrix';
 import { StatusIndicator } from '../components/StatusIndicator';
 
-export interface TeamTicketPass {
-  participantId: string;
-  ticketCode: string;
-  qrPayload: string;
-  passType: string;
-  registrationStatus: RegistrationStatus;
-  gatePassPin?: string;
-}
-export interface TeamTicketMember { member: TeamMember; pass: TeamTicketPass; }
 export interface TeamTicketViewProps { team: TeamInfo; passes: TeamTicketMember[]; demoMode?: boolean; }
 
 export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, demoMode = false }) => {
