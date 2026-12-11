@@ -526,3 +526,83 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
 .active-ticket > span[aria-hidden="true"] {
   display: none;
 }
+
+
+/* QR usage guide below the complete ticket stack. */
+.qr-usage-guide {
+  margin-top: 24px;
+  padding: 20px 22px;
+  border: 1px solid rgba(181,18,42,.38);
+  background: linear-gradient(120deg, rgba(26,6,11,.76), rgba(7,5,7,.82));
+}
+.qr-guide-heading h2 {
+  margin: 7px 0 6px;
+  color: var(--hu-silver);
+  font-size: .95rem;
+  letter-spacing: .12em;
+}
+.qr-guide-heading > p:last-child {
+  margin: 0;
+  color: rgba(216,210,197,.72);
+  font-family: Arial, sans-serif;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+.qr-guide-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 16px;
+}
+.qr-guide-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(216,210,197,.13);
+  background: rgba(5,5,6,.48);
+  color: var(--hu-cream);
+  font-family: Arial, sans-serif;
+  font-size: .82rem;
+}
+.qr-guide-number {
+  color: var(--hu-crimson-bright);
+  font-family: 'Orbitron', sans-serif;
+  font-size: .62rem;
+  font-weight: 800;
+}
+.payment-pending {
+  min-height: 38vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px;
+  border: 1px solid rgba(181,18,42,.45);
+  background: linear-gradient(135deg, rgba(26,6,11,.88), rgba(8,5,7,.94));
+}
+.payment-pending .eyebrow { margin: 0; color: var(--hu-crimson-bright); }
+.payment-pending h1 {
+  margin: 0;
+  color: var(--hu-silver);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  letter-spacing: .07em;
+}
+.payment-pending p:not(.eyebrow) {
+  max-width: 620px;
+  margin: 0;
+  color: rgba(216,210,197,.78);
+  font-family: Arial, sans-serif;
+  font-size: .95rem;
+  line-height: 1.65;
+}
+@media (max-width: 760px) {
+  .qr-guide-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qr-usage-guide { padding: 17px 14px; }
+}
+@media (max-width: 420px) {
+  .qr-guide-list { grid-template-columns: 1fr; }
+  .payment-pending { padding: 22px 16px; }
+}
