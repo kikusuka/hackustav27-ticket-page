@@ -340,3 +340,7 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
     transform: translateY(-4px) rotate(var(--ticket-angle)) scale(1.001);
   }
 }
+
+/* Preserve the exact back-to-front stacking order during hover and keyboard focus. */
+.deck-preview:hover,
+.deck-preview:focus-visible { z-index: calc(6 - var(--stack-step)); }
