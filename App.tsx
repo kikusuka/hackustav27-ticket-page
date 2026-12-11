@@ -1,50 +1,47 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { GlobalBackground } from './components/GlobalBackground';
-import type { TeamInfo } from './types/dashboard';
-import { TeamTicketView, type TeamTicketMember } from './views/TeamTicketView';
+import { ticketApi, type TeamTicketData } from './services/ticketApi';
+import { TeamTicketView } from './views/TeamTicketView';
 
-const team: TeamInfo = {
-  id: 'demo-team-01',
-  teamCode: 'HU27-DEMO-041',
-  name: 'NEXUS FORGE',
-  domain: 'Open Innovation',
-  projectName: 'Project Aether',
-  projectSummary: 'Showcase-only sample team record.',
-  repoUrl: '',
-  maxMembers: 4,
-  tableNumber: 'T-04',
-  mentorAssigned: '—',
-  members: [
-    { id: 'HU27-DEMO-001', name: 'Aarav Sharma', role: 'Full-stack Developer', email: '', avatarUrl: '', isLeader: true, status: 'Confirmed', skills: [], college: 'Demo Institute of Technology', branch: 'Computer Science' },
-    { id: 'HU27-DEMO-002', name: 'Diya Raman', role: 'UI / UX Designer', email: '', avatarUrl: '', isLeader: false, status: 'Confirmed', skills: [], college: 'Demo Institute of Technology', branch: 'Information Technology' },
-    { id: 'HU27-DEMO-003', name: 'Ishaan Kumar', role: 'Backend Developer', email: '', avatarUrl: '', isLeader: false, status: 'Confirmed', skills: [], college: 'Demo Institute of Technology', branch: 'Computer Science' },
-    { id: 'HU27-DEMO-004', name: 'Meera Nair', role: 'ML Engineer', email: '', avatarUrl: '', isLeader: false, status: 'Confirmed', skills: [], college: 'Demo Institute of Technology', branch: 'Artificial Intelligence' },
-  ],
-};
+const App: React.FC = () => {
+  const [data, setData] = useState<TeamTicketData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-const passes: TeamTicketMember[] = team.members.map((member, index) => {
-  const participantId = member.id;
-  const ticketCode = `HU27-PREVIEW-${String(index + 1).padStart(3, '0')}`;
-  return {
-    member,
-    pass: {
-      participantId,
-      ticketCode,
-      passType: 'TEAM PARTICIPANT // GENERAL ACCESS',
-      registrationStatus: 'Confirmed',
-      gatePassPin: `DEMO-${String(index + 1).padStart(4, '0')}`,
-      qrPayload: `HACKUTSAV27|PREVIEW_ONLY|TEAM=HU27-DEMO-041|PARTICIPANT=${participantId}|TICKET=${ticketCode}`,
-    },
+  const loadTickets = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await ticketApi.getTeamTickets();
+      setData(response);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Unable to load team passes.');
+    } finally {
+      setLoading(false);
+    }
   };
-});
 
-const App: React.FC = () => (
-  <div className="app-shell">
-    <GlobalBackground />
-    <div className="app-content">
-      <TeamTicketView team={team} passes={passes} demoMode />
+  useEffect(() => {
+    void loadTickets();
+  }, []);
+
+  return (
+    <div className="app-shell">
+      <GlobalBackground />
+      <div className="app-content">
+        {loading && <main className="ticket-page api-state" role="status">LOADING TEAM PASSES...</main>}
+        {!loading && error && (
+          <main className="ticket-page api-state">
+            <p className="inline-error" role="alert">{error}</p>
+            <button className="api-retry" type="button" onClick={() => void loadTickets()}>RETRY CONNECTION</button>
+          </main>
+        )}
+        {!loading && !error && data && (
+          <TeamTicketView team={data.team} passes={data.passes} demoMode />
+        )}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default App;
