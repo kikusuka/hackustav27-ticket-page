@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { GlobalBackground } from './components/GlobalBackground';
-import { ticketApi, type TeamTicketData } from './services/ticketApi';
+import { ticketApi } from './services/ticketApi';
+import type { TeamTicketData } from './types/tickets';
 import { TeamTicketView } from './views/TeamTicketView';
 
 const App: React.FC = () => {
