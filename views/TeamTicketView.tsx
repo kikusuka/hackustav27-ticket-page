@@ -8,9 +8,9 @@ import { MetallicCard } from '../components/MetallicCard';
 import { QRCodeMatrix } from '../components/QRCodeMatrix';
 import { StatusIndicator } from '../components/StatusIndicator';
 
-export interface TeamTicketViewProps { team: TeamInfo; passes: TeamTicketMember[]; currentParticipantId?: string; }
+export interface TeamTicketViewProps { team: TeamInfo; passes: TeamTicketMember[]; currentParticipantId?: string; paymentStatus?: 'Verified' | 'Pending' | 'Failed' | 'Rejected' | 'Refunded'; onRetryPaymentStatus?: () => void; }
 
-export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, currentParticipantId }) => {
+export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, currentParticipantId, paymentStatus, onRetryPaymentStatus }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [downloadError, setDownloadError] = useState<string | null>(null);
   const activeTicketRef = useRef<HTMLDivElement | null>(null);
@@ -144,14 +144,34 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, cu
     }
   };
 
-  if (!active) return <main className="ticket-page"><p className="inline-error">No team passes are available.</p></main>;
+  if (paymentStatus && paymentStatus !== 'Verified') {
+    return (
+      <main className="ticket-page">
+        <header className="page-heading">
+          <div className="event-brand">
+            <span className="event-mark">HU<span>27</span></span>
+            <div><p className="eyebrow">NEXT ERA HACKATHON</p><p className="event-name">HACKUTSAV<span>'27</span></p></div>
+          </div>
+          <div className="heading-meta"><span className="eyebrow">PARTICIPANT PORTAL</span><span className="meta-line">DIGITAL GATE PASS / TEAM VIEW</span></div>
+        </header>
+        <section className="payment-pending" role="status">
+          <p className="eyebrow crimson">REGISTRATION STATUS</p>
+          <h1>REGISTRATION NOT COMPLETE</h1>
+          <p>Your team's registration or payment has not been verified yet. Once payment is confirmed, your gate passes will appear here.</p>
+          {onRetryPaymentStatus && <button className="api-retry" type="button" onClick={onRetryPaymentStatus}>CHECK PAYMENT STATUS AGAIN</button>}
+        </section>
+      </main>
+    );
+  }
+
+  if (!active) return <main className="ticket-page"><p className="inline-error">Your registration is confirmed, but your gate passes have not been issued yet. Please check again shortly.</p></main>;
 
   return (
     <main className="ticket-page">
       <header className="page-heading">
         <div className="event-brand">
           <span className="event-mark">HU<span>27</span></span>
-          <div><p className="eyebrow">NEXT ERA HACKATHON</p><p className="event-name">HACKUTSAV <span>'27</span></p></div>
+          <div><p className="eyebrow">NEXT ERA HACKATHON</p><p className="event-name">HACKUTSAV<span>'27</span></p></div>
         </div>
         <div className="heading-meta"><span className="eyebrow">PARTICIPANT PORTAL</span><span className="meta-line">DIGITAL GATE PASS / TEAM VIEW</span></div>
       </header>
@@ -174,7 +194,7 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, cu
           <MetallicCard
             featured
             className="active-ticket"
-            title="OFFICIAL HACKUTSAV '27 GATE PASS"
+            title="OFFICIAL HACKUTSAV'27 GATE PASS"
             subtitle={active.pass.passType}
             icon={<IconTicket size={17} color="#E11D38" />}
             headerRight={<StatusIndicator label={`REGISTRATION: ${active.pass.registrationStatus}`} tone={active.pass.registrationStatus === 'Confirmed' ? 'confirmed' : 'pending'} />}
@@ -222,8 +242,24 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, cu
       </section>
 
       <div className="deck-footer"><span className="eyebrow">{activeIndex + 1} / {passes.length} PASS SELECTED</span><span className="deck-hint">THE FRONT TICKET IS THE ACTIVE PASS</span></div>
+
+      <section className="qr-usage-guide" aria-labelledby="qr-usage-title">
+        <div className="qr-guide-heading">
+          <p className="eyebrow crimson">KEEP YOUR PASS READY</p>
+          <h2 id="qr-usage-title">WHERE TO USE YOUR QR</h2>
+          <p>Show your QR code to the event team at each of these checkpoints.</p>
+        </div>
+        <div className="qr-guide-list">
+          {['Morning registration', 'Breakfast', 'Lunch', 'Snacks', 'Dinner', 'Midnight snacks'].map((checkpoint, index) => (
+            <div className="qr-guide-item" key={checkpoint}>
+              <span className="qr-guide-number">{String(index + 1).padStart(2, '0')}</span>
+              <span>{checkpoint}</span>
+            </div>
+          ))}
+        </div>
+      </section>
       {downloadError && <p className="inline-error" role="alert">{downloadError}</p>}
-      <footer className="ticket-footer"><div><span className="footer-brand">HACKUTSAV '27</span><span className="footer-separator"> / </span><span>OFFICIAL PARTICIPANT CREDENTIALS</span></div><p>Keep this pass available. Save a copy before arriving at the venue.</p></footer>
+      <footer className="ticket-footer"><div><span className="footer-brand">HACKUTSAV'27</span><span className="footer-separator"> / </span><span>OFFICIAL PARTICIPANT CREDENTIALS</span></div><p>Keep this pass available. Save a copy before arriving at the venue.</p></footer>
     </main>
   );
 };
