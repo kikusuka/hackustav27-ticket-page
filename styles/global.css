@@ -282,3 +282,61 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
   .deck-preview { transform: rotate(var(--ticket-angle)); }
   .deck-preview:hover,.deck-preview:focus-visible { transform: translate(0,-14px) rotate(.3deg) scale(1.01); }
 }
+
+/* Physical ticket stack refinement: bigger cards, tighter paper overlap, stable layer order. */
+.deck-preview {
+  flex-basis: 190px;
+  height: 190px;
+  margin-top: -112px;
+  width: min(97%, 1040px);
+  box-shadow:
+    0 1px 0 rgba(235,205,195,.16),
+    0 4px 0 rgba(48,7,15,.98),
+    0 7px 0 rgba(130,13,31,.48),
+    0 13px 0 rgba(28,5,10,.96),
+    0 20px 34px rgba(0,0,0,.62),
+    inset 0 1px 0 rgba(255,220,210,.08);
+}
+.deck-preview:first-child { margin-top: 0; }
+.deck-preview > * { transform: translateY(39px) skewX(-.45deg); }
+
+/* A lower ticket may react to hover, but never climbs above the ticket in front of it. */
+.deck-preview:hover,
+.deck-preview:focus-visible {
+  z-index: auto;
+  transform: translateY(-7px) rotate(var(--ticket-angle)) scale(1.003);
+  filter: brightness(1.14);
+  box-shadow:
+    0 1px 0 rgba(235,205,195,.2),
+    0 4px 0 rgba(48,7,15,.98),
+    0 7px 0 rgba(130,13,31,.5),
+    0 13px 0 rgba(28,5,10,.96),
+    0 22px 36px rgba(0,0,0,.68),
+    inset 0 1px 0 rgba(255,220,210,.1);
+}
+.deck-preview:focus-visible { outline: 1px solid rgba(225,29,56,.95); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .deck-preview {
+    flex-basis: 164px;
+    height: 164px;
+    margin-top: -94px;
+    width: 98%;
+  }
+  .deck-preview:first-child { margin-top: 0; }
+  .deck-preview > * { transform: translateY(32px) skewX(-.35deg); }
+  .deck-preview:hover,.deck-preview:focus-visible {
+    transform: translateY(-5px) rotate(var(--ticket-angle)) scale(1.002);
+  }
+}
+@media (max-width: 540px) {
+  .deck-preview {
+    flex-basis: 154px;
+    height: 154px;
+    margin-top: -88px;
+  }
+  .deck-preview > * { transform: translateY(29px) skewX(-.3deg); }
+  .deck-preview:hover,.deck-preview:focus-visible {
+    transform: translateY(-4px) rotate(var(--ticket-angle)) scale(1.001);
+  }
+}
