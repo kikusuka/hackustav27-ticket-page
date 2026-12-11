@@ -396,3 +396,19 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
   }
   .deck-preview > * { transform: translateY(44px) skewX(-.2deg); }
 }
+
+/* Give the lower cards more breathing room while tucking the first preview further under the active pass. */
+.deck-previews { margin-top: -86px; }
+.deck-preview { margin-top: -132px; }
+.deck-preview:first-child { margin-top: 0; }
+
+@media (max-width: 760px) {
+  .deck-previews { margin-top: -66px; }
+  .deck-preview { margin-top: -114px; }
+  .deck-preview:first-child { margin-top: 0; }
+}
+@media (max-width: 540px) {
+  .deck-previews { margin-top: -60px; }
+  .deck-preview { margin-top: -104px; }
+  .deck-preview:first-child { margin-top: 0; }
+}
