@@ -17,6 +17,7 @@ Create a production frontend build:
 
 ```bash
 npm run build
+npm test
 npm run preview
 ```
 
@@ -31,6 +32,7 @@ The response shape is:
 
 ```json
 {
+  "currentParticipantId": "authenticated-participant-id",
   "team": { "id": "...", "members": [] },
   "passes": [
     {
@@ -47,12 +49,25 @@ The response shape is:
 }
 ```
 
-A roster member without a corresponding entry in `passes` has no ticket shown. The sample backend is deliberately limited to reading seeded demo data: it does not register participants, verify payments, issue real tickets, authenticate users, or validate QR codes.
+A roster member without a corresponding entry in `passes` has no ticket shown. The sample backend is deliberately limited to reading seeded demo data: it does not register participants, verify payments, issue real tickets, authenticate users, or validate QR codes. `currentParticipantId` is a sample stand-in for the participant identity supplied by the real portal session.
 
 ## Production integration boundary
 
 The reusable page is `views/TeamTicketView.tsx`. Its data is loaded through `services/ticketApi.ts`, keeping the frontend separate from the sample server.
 
 When the real backend is ready, replace the API base/endpoint implementation in that service and map the authoritative response into `TeamTicketData`. Do not derive production QR payloads in the browser. The sample QR payloads are preview-only and **must not be used for event entry**.
+
+### Ticket downloads and ordering
+
+- `DOWNLOAD QR PASS` creates one framed PNG for the selected participant, with their name and ticket details.
+- `SAVE TEAM PASSES / PDF` prepares one multi-page PDF containing every issued pass.
+- If supplied, `currentParticipantId` places the logged-in participant's pass first. The team leader follows, then the remaining passes in their stable API roster order.
+- QR generation retries automatically and offers a manual retry if it continues to fail.
+
+### Authentication contract
+
+The frontend sends `credentials: 'include'` with API requests so a same-origin portal session cookie can be reused. For a separately hosted API, the portal/backend must configure credentialed CORS and compatible cookie settings; do not create a second participant login for this page. The production API must derive the participant identity from its authenticated session and return that participant as `currentParticipantId`—never trust a client-supplied identity for authorization.
+
+The production response must include the actual issued team passes and each original `qrPayload`. A team roster alone is not enough to render teammate tickets. Members without issued passes are intentionally omitted from ticket downloads.
 
 The official registration portal repository is not modified by this playground work.
