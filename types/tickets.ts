@@ -15,6 +15,8 @@ export interface TeamTicketMember {
 }
 
 export interface TeamTicketData {
+  /** Authenticated participant ID, used to place their own pass first. */
+  currentParticipantId?: string;
   team: TeamInfo;
   passes: TeamTicketMember[];
 }

@@ -150,5 +150,6 @@
         "qrPayload": "HACKUTSAV27|PREVIEW_ONLY|TEAM=HU27-DEMO-041|PARTICIPANT=HU27-DEMO-004|TICKET=HU27-PREVIEW-004"
       }
     }
-  ]
+  ],
+  "currentParticipantId": "HU27-DEMO-001"
 }
