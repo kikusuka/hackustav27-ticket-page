@@ -164,7 +164,7 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
 .deck-instruction .eyebrow { color: var(--hu-crimson-bright); }
 .deck-hint { color: var(--hu-muted); font-size: .53rem; letter-spacing: .13em; }
 .ticket-deck { position: relative; isolation: isolate; display: flex; flex-direction: column; padding-bottom: 8px; }
-.active-ticket-wrap { position: relative; z-index: 10; animation: ticket-arrive .55s cubic-bezier(.18,.78,.22,1) both; }
+.active-ticket-wrap { position: relative; z-index: 10; }
 .active-ticket { padding: 22px 24px !important; border-color: rgba(225,29,56,.8) !important; box-shadow: 0 22px 52px rgba(0,0,0,.7), 0 0 34px rgba(181,18,42,.27) !important; }
 .deck-previews {
   position: relative; z-index: 3; display: flex; flex-direction: column;
