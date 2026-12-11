@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import type { TeamInfo } from '../types/dashboard';
-import type { TeamTicketMember, TeamTicketPass } from '../types/tickets';
+import type { TeamTicketMember } from '../types/tickets';
 import { IconTicket, IconUsers } from '../components/HudIcons';
 import { MetallicButton } from '../components/MetallicButton';
 import { MetallicCard } from '../components/MetallicCard';
@@ -106,18 +106,111 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, de
     }
   };
 
-  const downloadQr = async (pass: TeamTicketPass) => {
+  const downloadQr = async ({ member, pass }: TeamTicketMember) => {
     try {
       setDownloadError(null);
-      const dataUrl = await QRCode.toDataURL(pass.qrPayload, {
-        width: 900, margin: 3, errorCorrectionLevel: 'H',
-        color: { dark: '#050506', light: '#F3EFE8' },
+      const qrDataUrl = await QRCode.toDataURL(pass.qrPayload, {
+        width: 520,
+        margin: 4,
+        errorCorrectionLevel: 'H',
+        color: { dark: '#050506', light: '#FFFFFF' },
       });
+
+      const qrImage = new Image();
+      qrImage.src = qrDataUrl;
+      await qrImage.decode();
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 1400;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Canvas is unavailable.');
+
+      context.fillStyle = '#F3EFE8';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+
+      context.strokeStyle = '#241317';
+      context.lineWidth = 4;
+      context.strokeRect(34, 34, 892, 1332);
+      context.strokeStyle = '#B5122A';
+      context.lineWidth = 2;
+      context.strokeRect(52, 52, 856, 1328);
+
+      context.textAlign = 'center';
+      context.fillStyle = '#241317';
+      context.font = '700 32px Arial, sans-serif';
+      context.fillText("HACKUTSAV '27", 480, 118);
+      context.fillStyle = '#65585A';
+      context.font = '16px Arial, sans-serif';
+      context.fillText('OFFICIAL PARTICIPANT GATE PASS', 480, 151);
+
+      context.fillStyle = '#171114';
+      context.font = '700 38px Arial, sans-serif';
+      context.fillText(member.name, 480, 218, 790);
+      context.fillStyle = '#65585A';
+      context.font = '18px Arial, sans-serif';
+      context.fillText([member.role, member.college].filter(Boolean).join('  ·  '), 480, 252, 790);
+
+      context.fillStyle = '#FFFFFF';
+      context.fillRect(176, 286, 608, 608);
+      context.strokeStyle = '#241317';
+      context.lineWidth = 2;
+      context.strokeRect(176, 286, 608, 608);
+      context.drawImage(qrImage, 220, 330, 520, 520);
+
+      const drawField = (label: string, value: string, x: number, y: number, width: number) => {
+        context.textAlign = 'left';
+        context.fillStyle = '#76696B';
+        context.font = '700 14px Arial, sans-serif';
+        context.fillText(label.toUpperCase(), x, y);
+        context.fillStyle = '#241317';
+        context.font = '700 21px Arial, sans-serif';
+        context.fillText(value || '—', x, y + 32, width);
+        context.strokeStyle = 'rgba(36, 19, 23, 0.18)';
+        context.lineWidth = 1;
+        context.beginPath();
+        context.moveTo(x, y + 48);
+        context.lineTo(x + width, y + 48);
+        context.stroke();
+      };
+
+      drawField('Holder', member.name, 96, 956, 350);
+      drawField('Team', team.name, 514, 956, 350);
+      drawField('Pass type', pass.passType, 96, 1058, 350);
+      drawField('Ticket code', pass.ticketCode, 514, 1058, 350);
+      drawField('Gate pass PIN', pass.gatePassPin || '—', 96, 1160, 350);
+      drawField('Registration', pass.registrationStatus, 514, 1160, 350);
+      drawField(
+        'Allocated bay / event',
+        `${team.tableNumber || 'BAY PENDING'} · 19 FEBRUARY 2027 · 08:00 AM CHECK-IN`,
+        96,
+        1262,
+        768,
+      );
+
+      context.textAlign = 'center';
+      context.fillStyle = '#8A1A2B';
+      context.font = '700 15px Arial, sans-serif';
+      context.fillText('DO NOT SHARE YOUR QR WITH OTHERS.', 480, 1340);
+
+      const imageBlob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error('Could not create the ticket image.'));
+        }, 'image/png');
+      });
+      const imageUrl = URL.createObjectURL(imageBlob);
       const anchor = document.createElement('a');
-      anchor.href = dataUrl;
-      anchor.download = `${pass.ticketCode || 'HACKUTSAV27'}-QR.png`;
-      document.body.appendChild(anchor); anchor.click(); anchor.remove();
-    } catch { setDownloadError('Could not generate the QR image. Please try again.'); }
+      const safeName = member.name.trim().replace(/[^a-z0-9-_]+/gi, '-').replace(/^-|-$/g, '');
+      anchor.href = imageUrl;
+      anchor.download = `${safeName || 'participant'}-Hackutsav27-Gate-Pass.png`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(imageUrl), 1000);
+    } catch {
+      setDownloadError('Could not prepare the ticket image. Please try again.');
+    }
   };
 
   if (!active) return <main className="ticket-page"><p className="inline-error">No team passes are available.</p></main>;
@@ -162,7 +255,7 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, de
                 <div className="official-qr-frame"><QRCodeMatrix value={active.pass.qrPayload} size={210} /></div>
                 <p className="qr-security-notice" role="note">DO NOT SHARE YOUR QR WITH OTHERS.</p>
                 <div className="member-actions no-print">
-                  <MetallicButton size="sm" onClick={() => downloadQr(active.pass)}>DOWNLOAD QR PASS</MetallicButton>
+                  <MetallicButton size="sm" onClick={() => void downloadQr(active)}>DOWNLOAD QR PASS</MetallicButton>
                 </div>
               </div>
               <div className="official-ticket-details">
