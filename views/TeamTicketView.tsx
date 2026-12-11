@@ -74,28 +74,6 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, de
 
       <div className="deck-instruction"><span className="eyebrow">SELECT A TICKET</span><span className="deck-hint">HOVER TO LIFT · CLICK TO BRING FORWARD</span></div>
       <section className="ticket-deck" aria-label="Interactive team ticket deck">
-        <div className="deck-previews" aria-label="Other team tickets">
-          {passes.map(({ member, pass }, index) => ({ member, pass, index }))
-            .filter(({ index }) => index !== activeIndex)
-            .sort((a, b) => (a.index - activeIndex + passes.length) % passes.length - (b.index - activeIndex + passes.length) % passes.length)
-            .map(({ member, pass, index }, stackIndex) => (
-              <button
-                type="button"
-                key={pass.participantId}
-                className="deck-preview"
-                style={{ '--stack-index': stackIndex } as React.CSSProperties}
-                onClick={() => setActiveIndex(index)}
-                aria-label={`Show ${member.name}'s ticket`}
-              >
-                <span className="preview-mark"><IconUsers size={17} /></span>
-                <span className="preview-name">{member.name}</span>
-                <span className="preview-role">{member.isLeader ? 'TEAM LEAD' : member.role}</span>
-                <span className="preview-id">{pass.participantId}</span>
-                <span className="preview-open">OPEN PASS ↗</span>
-              </button>
-            ))}
-        </div>
-
         <div className="active-ticket-wrap" key={active.pass.participantId}>
           <MetallicCard
             featured
@@ -125,6 +103,28 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, de
               </div>
             </div>
           </MetallicCard>
+        </div>
+
+        <div className="deck-previews" aria-label="Other team tickets">
+          {passes.map(({ member, pass }, index) => ({ member, pass, index }))
+            .filter(({ index }) => index !== activeIndex)
+            .sort((a, b) => (a.index - activeIndex + passes.length) % passes.length - (b.index - activeIndex + passes.length) % passes.length)
+            .map(({ member, pass, index }, stackIndex) => (
+              <button
+                type="button"
+                key={pass.participantId}
+                className="deck-preview"
+                style={{ '--stack-index': stackIndex } as React.CSSProperties}
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Show ${member.name}'s ticket`}
+              >
+                <span className="preview-mark"><IconUsers size={17} /></span>
+                <span className="preview-name">{member.name}</span>
+                <span className="preview-role">{member.isLeader ? 'TEAM LEAD' : member.role}</span>
+                <span className="preview-id">{pass.participantId}</span>
+                <span className="preview-open">OPEN PASS ↗</span>
+              </button>
+            ))}
         </div>
       </section>
 
