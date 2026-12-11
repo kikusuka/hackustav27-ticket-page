@@ -464,3 +464,59 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
   border-color: var(--hu-crimson-bright);
   background: rgba(181,18,42,.28);
 }
+
+
+/* Ticket finish: continuous angular outlines and a subtly richer paper surface. */
+.active-ticket {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0 !important;
+  clip-path: none !important;
+  background: transparent !important;
+}
+.active-ticket::before,
+.deck-preview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,112,130,.95), rgba(225,29,56,.9) 48%, rgba(128,10,30,.98));
+  clip-path: polygon(0 11px,11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px));
+}
+.active-ticket::after,
+.deck-preview::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  pointer-events: none;
+  clip-path: polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px));
+}
+.active-ticket::after {
+  background: linear-gradient(145deg, rgba(52,9,20,.99), rgba(20,5,11,.99) 58%, rgba(35,4,12,.99));
+}
+.active-ticket > * {
+  position: relative;
+  z-index: 1;
+}
+
+.deck-preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  clip-path: none;
+  background: transparent;
+}
+.deck-preview::after {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.035), transparent 24%),
+    linear-gradient(105deg, rgba(43,7,17,.99), rgba(14,5,10,.99) 68%, rgba(59,3,17,.99));
+}
+.deck-preview > * {
+  position: relative;
+  z-index: 1;
+}
