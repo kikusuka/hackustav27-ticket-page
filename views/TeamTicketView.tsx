@@ -8,9 +8,9 @@ import { MetallicCard } from '../components/MetallicCard';
 import { QRCodeMatrix } from '../components/QRCodeMatrix';
 import { StatusIndicator } from '../components/StatusIndicator';
 
-export interface TeamTicketViewProps { team: TeamInfo; passes: TeamTicketMember[]; currentParticipantId?: string; demoMode?: boolean; }
+export interface TeamTicketViewProps { team: TeamInfo; passes: TeamTicketMember[]; currentParticipantId?: string; }
 
-export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, currentParticipantId, demoMode = false }) => {
+export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, currentParticipantId }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [downloadError, setDownloadError] = useState<string | null>(null);
   const activeTicketRef = useRef<HTMLDivElement | null>(null);
@@ -148,8 +148,6 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, cu
 
   return (
     <main className="ticket-page">
-      {demoMode && <div className="demo-banner" role="status"><span className="demo-dot" />SHOWCASE PREVIEW // SAMPLE DATA — NOT VALID FOR EVENT ENTRY</div>}
-
       <header className="page-heading">
         <div className="event-brand">
           <span className="event-mark">HU<span>27</span></span>
