@@ -91,37 +91,14 @@ export async function downloadTeamPassesPdf(
   team: TeamInfo,
 ): Promise<void> {
   if (!passes.length) throw new Error('There are no issued team passes to download.');
-  // Open synchronously from the click handler so popup blockers do not discard the PDF window.
-  const printWindow = window.open('', '_blank');
-  if (!printWindow) throw new Error('Allow pop-ups to download the team PDF.');
+  const images = await Promise.all(passes.map((ticket) => createTicketImage(ticket, team)));
+  const { jsPDF } = await import('jspdf');
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
 
-  try {
-    printWindow.document.open();
-    printWindow.document.write('<!doctype html><html><head><title>HACKUTSAV 27 Team Passes</title></head><body><p>Preparing team passes…</p></body></html>');
-    printWindow.document.close();
+  images.forEach((image, index) => {
+    if (index > 0) pdf.addPage('a4', 'portrait');
+    pdf.addImage(image, 'PNG', 10, 10, 190, 277, undefined, 'FAST');
+  });
 
-    const images = await Promise.all(passes.map((ticket) => createTicketImage(ticket, team)));
-    const pages = images.map((src) => `<section class="ticket-page"><img src="${src}" alt="Participant gate pass"></section>`).join('');
-    printWindow.document.open();
-    printWindow.document.write(`<!doctype html>
-<html><head><meta charset="utf-8"><title>HACKUTSAV 27 Team Passes</title>
-<style>
-@page{size:A4 portrait;margin:0}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#fff}
-.ticket-page{width:210mm;height:297mm;display:flex;align-items:center;justify-content:center;page-break-after:always;break-after:page;overflow:hidden}
-.ticket-page:last-child{page-break-after:auto;break-after:auto}
-.ticket-page img{width:190mm;height:auto;max-height:277mm;object-fit:contain}
-@media screen{body{background:#e8e8e8}.ticket-page{margin:16px auto;background:#fff;box-shadow:0 2px 14px #0002}}
-</style></head><body>${pages}
-<script>
-Promise.all(Array.from(document.images, image => image.decode())).then(() => {
-  setTimeout(() => { window.focus(); window.print(); }, 150);
-}).catch(() => { document.body.insertAdjacentHTML('afterbegin','<p>One or more ticket images could not be prepared. Please close this window and retry.</p>'); });
-</script></body></html>`);
-    printWindow.document.close();
-  } catch (error) {
-    printWindow.close();
-    throw error;
-  }
+  pdf.save('Hackutsav27-Team-Passes.pdf');
 }
