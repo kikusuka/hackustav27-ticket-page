@@ -412,3 +412,22 @@ button:focus-visible { outline: 2px solid var(--hu-silver); outline-offset: 3px;
   .deck-preview { margin-top: -104px; }
   .deck-preview:first-child { margin-top: 0; }
 }
+
+
+/* QR sharing safety notice */
+.qr-security-notice {
+  max-width: 230px;
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid rgba(225,29,56,.48);
+  background: rgba(48,0,9,.42);
+  color: #f0c5c9;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  line-height: 1.6;
+  text-align: center;
+}
+.deck-preview {
+  grid-template-columns: 42px minmax(130px,1.1fr) minmax(110px,1fr) auto;
+}

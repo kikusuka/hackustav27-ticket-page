@@ -20,17 +20,8 @@ export interface TeamTicketViewProps { team: TeamInfo; passes: TeamTicketMember[
 
 export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, demoMode = false }) => {
   const [activeIndex, setActiveIndex] = useState(() => Math.max(0, passes.findIndex(({ member }) => member.isLeader)));
-  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [downloadError, setDownloadError] = useState<string | null>(null);
   const active = passes[activeIndex];
-
-  const copyId = async (participantId: string) => {
-    try {
-      await navigator.clipboard.writeText(participantId);
-      setCopiedId(participantId);
-      window.setTimeout(() => setCopiedId((current) => current === participantId ? null : current), 1800);
-    } catch { setDownloadError('Clipboard access is unavailable in this browser.'); }
-  };
 
   const downloadQr = async (pass: TeamTicketPass) => {
     try {
@@ -41,9 +32,9 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, de
       });
       const anchor = document.createElement('a');
       anchor.href = dataUrl;
-      anchor.download = `${pass.ticketCode || pass.participantId}-QR.png`;
+      anchor.download = `${pass.ticketCode || 'HACKUTSAV27'}-QR.png`;
       document.body.appendChild(anchor); anchor.click(); anchor.remove();
-    } catch { setDownloadError(`Could not generate the QR image for ${pass.participantId}.`); }
+    } catch { setDownloadError('Could not generate the QR image. Please try again.'); }
   };
 
   if (!active) return <main className="ticket-page"><p className="inline-error">No team passes are available.</p></main>;
@@ -86,14 +77,13 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, de
             <div className="official-ticket-grid">
               <div className="official-qr-column">
                 <div className="official-qr-frame"><QRCodeMatrix value={active.pass.qrPayload} size={210} /></div>
+                <p className="qr-security-notice" role="note">DO NOT SHARE YOUR QR WITH OTHERS.</p>
                 <div className="member-actions no-print">
                   <MetallicButton size="sm" onClick={() => downloadQr(active.pass)}>DOWNLOAD QR PASS</MetallicButton>
-                  <MetallicButton size="sm" variant="secondary" onClick={() => copyId(active.pass.participantId)}>{copiedId === active.pass.participantId ? 'ID COPIED' : 'COPY PARTICIPANT ID'}</MetallicButton>
                 </div>
               </div>
               <div className="official-ticket-details">
                 <div className="official-ticket-fields">
-                  <div className="credential-field"><span className="field-label">PARTICIPANT ID</span><strong className="tabular">{active.pass.participantId}</strong></div>
                   <div className="credential-field"><span className="field-label">GATE PASS PIN</span><strong className="tabular">{active.pass.gatePassPin || '—'}</strong></div>
                   <div className="credential-field"><span className="field-label">HOLDER</span><strong>{active.member.name}</strong></div>
                   <div className="credential-field"><span className="field-label">ASSIGNED TEAM</span><strong>{team.name}</strong></div>
@@ -124,7 +114,6 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, de
                 <span className="preview-mark"><IconUsers size={17} /></span>
                 <span className="preview-name">{member.name}</span>
                 <span className="preview-role">{member.isLeader ? 'TEAM LEAD' : member.role}</span>
-                <span className="preview-id">{pass.participantId}</span>
                 <span className="preview-open">OPEN PASS ↗</span>
               </button>
             ))}
