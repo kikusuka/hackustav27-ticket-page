@@ -19,7 +19,7 @@ export interface TeamTicketMember { member: TeamMember; pass: TeamTicketPass; }
 export interface TeamTicketViewProps { team: TeamInfo; passes: TeamTicketMember[]; demoMode?: boolean; }
 
 export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, demoMode = false }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(() => Math.max(0, passes.findIndex(({ member }) => member.isLeader)));
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [downloadError, setDownloadError] = useState<string | null>(null);
   const active = passes[activeIndex];
@@ -108,7 +108,10 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, de
         <div className="deck-previews" aria-label="Other team tickets">
           {passes.map(({ member, pass }, index) => ({ member, pass, index }))
             .filter(({ index }) => index !== activeIndex)
-            .sort((a, b) => (a.index - activeIndex + passes.length) % passes.length - (b.index - activeIndex + passes.length) % passes.length)
+            .sort((a, b) => {
+              if (a.member.isLeader !== b.member.isLeader) return a.member.isLeader ? -1 : 1;
+              return a.index - b.index;
+            })
             .map(({ member, pass, index }, stackIndex) => (
               <button
                 type="button"
