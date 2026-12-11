@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import type { TeamInfo } from '../types/dashboard';
 import type { TeamTicketMember, TeamTicketPass } from '../types/tickets';
@@ -13,7 +13,93 @@ export interface TeamTicketViewProps { team: TeamInfo; passes: TeamTicketMember[
 export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, demoMode = false }) => {
   const [activeIndex, setActiveIndex] = useState(() => Math.max(0, passes.findIndex(({ member }) => member.isLeader)));
   const [downloadError, setDownloadError] = useState<string | null>(null);
+  const activeTicketRef = useRef<HTMLDivElement | null>(null);
+  const isAnimatingRef = useRef(false);
   const active = passes[activeIndex];
+
+  const bringTicketForward = async (event: React.MouseEvent<HTMLButtonElement>, index: number) => {
+    if (isAnimatingRef.current || index === activeIndex) return;
+
+    const source = event.currentTarget;
+    const target = activeTicketRef.current;
+    if (!target) {
+      setActiveIndex(index);
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActiveIndex(index);
+      return;
+    }
+
+    const sourceRect = source.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    const movingTicket = source.cloneNode(true) as HTMLButtonElement;
+    const computedStyle = window.getComputedStyle(source);
+
+    isAnimatingRef.current = true;
+    movingTicket.setAttribute('aria-hidden', 'true');
+    movingTicket.removeAttribute('aria-label');
+    movingTicket.tabIndex = -1;
+    movingTicket.style.position = 'fixed';
+    movingTicket.style.left = `${sourceRect.left}px`;
+    movingTicket.style.top = `${sourceRect.top}px`;
+    movingTicket.style.width = `${sourceRect.width}px`;
+    movingTicket.style.height = `${sourceRect.height}px`;
+    movingTicket.style.margin = '0';
+    movingTicket.style.zIndex = '1000';
+    movingTicket.style.pointerEvents = 'none';
+    movingTicket.style.transformOrigin = computedStyle.transformOrigin;
+    movingTicket.style.transform = computedStyle.transform;
+    movingTicket.style.transition = 'none';
+    movingTicket.style.animation = 'none';
+    movingTicket.style.willChange = 'left, top, width, height, transform, opacity';
+    document.body.appendChild(movingTicket);
+
+    try {
+      const animation = movingTicket.animate(
+        [
+          {
+            left: `${sourceRect.left}px`,
+            top: `${sourceRect.top}px`,
+            width: `${sourceRect.width}px`,
+            height: `${sourceRect.height}px`,
+            transform: computedStyle.transform,
+            filter: 'brightness(1.12)',
+            opacity: 1,
+          },
+          {
+            left: `${targetRect.left - 4}px`,
+            top: `${targetRect.top - 13}px`,
+            width: `${targetRect.width + 8}px`,
+            height: `${targetRect.height + 8}px`,
+            transform: 'rotate(0deg) scale(1.015)',
+            filter: 'brightness(1.28)',
+            opacity: 1,
+            offset: 0.82,
+          },
+          {
+            left: `${targetRect.left}px`,
+            top: `${targetRect.top}px`,
+            width: `${targetRect.width}px`,
+            height: `${targetRect.height}px`,
+            transform: 'rotate(0deg) scale(1)',
+            filter: 'brightness(1)',
+            opacity: 0,
+          },
+        ],
+        { duration: 560, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' },
+      );
+
+      await animation.finished;
+    } catch {
+      // If the browser cannot finish the visual transition, still complete selection.
+    } finally {
+      movingTicket.remove();
+      setActiveIndex(index);
+      isAnimatingRef.current = false;
+    }
+  };
 
   const downloadQr = async (pass: TeamTicketPass) => {
     try {
@@ -57,7 +143,7 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, de
 
       <div className="deck-instruction"><span className="eyebrow">SELECT A TICKET</span><span className="deck-hint">HOVER TO LIFT · CLICK TO BRING FORWARD</span></div>
       <section className="ticket-deck" aria-label="Interactive team ticket deck">
-        <div className="active-ticket-wrap" key={active.pass.participantId}>
+        <div className="active-ticket-wrap" key={active.pass.participantId} ref={activeTicketRef}>
           <MetallicCard
             featured
             className="active-ticket"
@@ -100,7 +186,7 @@ export const TeamTicketView: React.FC<TeamTicketViewProps> = ({ team, passes, de
                 key={pass.participantId}
                 className="deck-preview"
                 style={{ '--stack-index': stackIndex } as React.CSSProperties}
-                onClick={() => setActiveIndex(index)}
+                onClick={(event) => void bringTicketForward(event, index)}
                 aria-label={`Show ${member.name}'s ticket`}
               >
                 <span className="preview-mark"><IconUsers size={17} /></span>
