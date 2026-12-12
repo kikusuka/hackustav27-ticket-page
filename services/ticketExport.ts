@@ -19,13 +19,13 @@ export async function createTicketImage(
   const { member, pass } = ticket;
   if (!pass.qrPayload?.trim()) throw new Error('Ticket has no QR payload.');
 
-  // Keep the QR itself black on white for reliable scanning, even though the
-  // surrounding downloadable pass follows the dark HACKUTSAV visual theme.
+  // Match the on-screen QR: obsidian modules on metallic cream, preserving
+  // the high contrast needed for reliable scanning.
   const qrDataUrl = await QRCode.toDataURL(pass.qrPayload, {
     width: 520,
     margin: 4,
     errorCorrectionLevel: 'H',
-    color: { dark: COLORS.obsidian, light: '#FFFFFF' },
+    color: { dark: COLORS.obsidian, light: COLORS.cream },
   });
   const qrImage = new Image();
   qrImage.src = qrDataUrl;
@@ -77,8 +77,8 @@ export async function createTicketImage(
   context.font = '18px Arial, sans-serif';
   context.fillText([member.role, member.college].filter(Boolean).join('  ·  '), 480, 274, 790);
 
-  // White QR plate preserves contrast and scan reliability.
-  context.fillStyle = '#FFFFFF';
+  // Metallic cream QR plate matches the live ticket without sacrificing contrast.
+  context.fillStyle = COLORS.cream;
   context.fillRect(166, 310, 628, 628);
   context.strokeStyle = COLORS.brightCrimson;
   context.lineWidth = 3;
