@@ -112,7 +112,7 @@ export async function createTicketImage(
   context.textAlign = 'center';
   context.fillStyle = COLORS.brightCrimson;
   context.font = '700 15px Arial, sans-serif';
-  context.fillText('DO NOT SHARE YOUR QR WITH OTHERS.', 480, 1360);
+  context.fillText('DO NOT SHARE YOUR QR WITH OTHERS.', 480, 970);
   return canvas.toDataURL('image/png');
 }
 
